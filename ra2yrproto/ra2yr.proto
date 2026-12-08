@@ -278,6 +278,24 @@ message Factory {
   bool completed = 6;
 }
 
+message HouseCounters {
+  int32 unit_losses = 1;  // TotalKilledUnits
+  int32 building_losses = 2;  // TotalKilledBuildings
+
+  // 20 slots in total, indexed by the victim's House.array_index.
+  repeated int32 unit_kills_by_house = 3;  // KilledUnitsOfHouses
+  repeated int32 building_kills_by_house = 4;  // KilledBuildingsOfHouses
+
+  message FactoryProduction {
+    int32 buildings = 1;  // FactoryProducedBuildingTypes
+    int32 units = 2;  // FactoryProducedUnitTypes
+    int32 infantry = 3;  // FactoryProducedInfantryTypes
+    int32 aircraft = 4;  // FactoryProducedAircraftTypes
+  }
+
+  FactoryProduction factory_production = 5;
+}
+
 message House {
   int32 array_index = 1;
   string name = 2;
@@ -299,6 +317,7 @@ message House {
   bool third_infiltrated = 18;
   bool is_human_player = 19;
   uint32 allies_mask = 20;  // Bits are indexed by House.array_index.
+  HouseCounters counters = 21;
 }
 
 message Controls {
