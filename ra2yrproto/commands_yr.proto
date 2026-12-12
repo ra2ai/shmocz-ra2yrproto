@@ -4,8 +4,6 @@ package ra2yrproto.commands;
 
 import "ra2yrproto/ra2yr.proto";
 
-message CreateCallbacks {}
-
 message ReadValue {
   ra2yrproto.ra2yr.StorageValue data = 1;
 }
