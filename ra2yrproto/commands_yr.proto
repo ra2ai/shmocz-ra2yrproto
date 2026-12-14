@@ -46,9 +46,12 @@ message InspectConfiguration {
 }
 
 message AddEvent {
+  reserved 3;
+  reserved "spoof";
+
+  // The event is issued by the current player, regardless of event.house_index.
   ra2yrproto.ra2yr.Event event = 1;
   uint32 frame_delay = 2;
-  bool spoof = 3;
 }
 
 // Return coordinates where the input building can be placed
