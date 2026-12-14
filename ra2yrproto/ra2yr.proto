@@ -872,6 +872,7 @@ message RulesClass {
   uint32 pointer_prerequisite_proc_alternate = 36;
   int32 harvester_load_rate = 37;
   double harvester_dump_rate = 38;
+  int32 maximum_queued_objects = 39;  // Waiting items, excluding the active product.
 }
 
 message GameState {
